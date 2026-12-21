@@ -1,6 +1,6 @@
 # Checks this starter: runs setup.sh from scratch on
-# Ubuntu (it builds the course container, pulls LSMART and runs every smoke
-# check), and builds the container natively on ARM, as on Apple silicon.
+# Ubuntu as a learner would (downloads the published container, pulls LSMART
+# and runs every smoke check), and builds the container natively on ARM.
 name: multi-robot-planning starter
 on:
   pull_request:
@@ -19,8 +19,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Shell checks
         run: shellcheck -S warning setup.sh mrp scripts/smoke_test.sh capstone/*.sh
-      - name: setup.sh from scratch (builds the container here)
-        run: ./setup.sh --build
+      - name: setup.sh from scratch, as a learner runs it (downloads the published container)
+        run: |
+          ./setup.sh | tee setup.log
+          grep -q "Downloaded the prebuilt course container" setup.log
       - name: Capstone scripts on one short run
         run: |
           ./mrp lsmart ci/n100_s1 --num_agents=100 --sim_duration=1000 --seed=1
