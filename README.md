@@ -123,6 +123,6 @@ docker compose pull dev
 
 ## What has been tested
 
-On 21 December 2026, on a fresh Ubuntu 24.04 machine (x86-64), `./setup.sh --build` built the course container, downloaded LSMART and passed all twelve checks. The container also built and ran the lab tools on ARM Linux, which is what Docker runs on Apple silicon. This repository's CI (`.github/workflows/checks.yml`) repeats both on every change.
+On 21 December 2026, on a fresh Ubuntu 24.04 machine (x86-64), `./setup.sh` downloaded the published container and LSMART and passed all twelve checks in under two minutes. `./setup.sh --build` also passed, building the container from `docker/Dockerfile`. The container also built and ran the lab tools on ARM Linux, which is what Docker runs on Apple silicon. This repository's CI (`.github/workflows/checks.yml`) repeats the download run and the ARM build on every change.
 
 Not yet tested: `setup.sh` on a Mac (the Colima and Docker Desktop steps).
