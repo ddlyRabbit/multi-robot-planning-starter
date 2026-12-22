@@ -32,11 +32,15 @@ check "Level-Based Foraging env steps" dev \
 check "MARL exercise: tabular IQL imports" dev 'cd $MRP_HOME/marl-book-exercises/tabular_marl && python -c "import matrix_game,utils;print(\"ok\")"'
 check "MARL codebase: 20k steps of IA2C on LBF" dev \
   'cd $MRP_HOME/marl-book-exercises/marl-book-codebase/marlbase && timeout 600 python run.py +algorithm=ia2c env.name="lbforaging:Foraging-8x8-2p-3f-v3" env.time_limit=25 algorithm.total_steps=20000 algorithm.eval_episodes=10 hydra.run.dir=/tmp/smoke_ia2c >/dev/null 2>&1 && echo "results.csv rows: $(($(wc -l < /tmp/smoke_ia2c/results.csv)-1))"'
-check "Starter tests (pytest)" dev 'pytest -q tests 2>&1 | tail -n1'
+check "Starter tests (pytest)" dev 'pytest -q tests'
 
 if [ "$quick" = 0 ]; then
-  check "LSMART: 100 robots, 1000 ticks" ./mrp lsmart smoke/lsmart_n100 --num_agents=100 --sim_duration=1000 --seed=1
-  check "LSMART stats file" dev 'python capstone/summarize.py results/smoke'
+  mkdir -p results || exit 1
+  smoke_dir=$(mktemp -d results/.smoke.XXXXXXXX) || exit 1
+  trap 'rm -rf -- "$smoke_dir"' EXIT
+  chmod a+rwx "$smoke_dir" || exit 1
+  check "LSMART: 100 robots, 1000 ticks" ./mrp lsmart "${smoke_dir#results/}/n100_s1" --num_agents=100 --sim_duration=1000 --seed=1
+  check "LSMART stats file" docker compose exec -T dev python capstone/summarize.py --validate "$smoke_dir" n100_s1
 fi
 
 echo

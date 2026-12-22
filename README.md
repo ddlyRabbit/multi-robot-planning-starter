@@ -103,7 +103,7 @@ window40  100     3      1.524 ± 0.028  914.667 ± 17.010      146.333 ± 5.508
 
 Two runs with the same seed can differ by a few tasks, so compare means over seeds.
 
-Write every LSMART option as `--name=value`. With a space instead of `=`, LSMART does not save the stats file.
+The batch commands report failed or missing runs and leave previous results untouched until all newly requested seeds have valid stats. Only the requested fresh seeds appear in the batch summary; variants compare with the matching baseline seeds, if all are available. Older results from other fleet sizes are kept on disk but not included. Re-run a failed batch before comparing it. The manual `summarize.py` command still summarizes all files in the given folders. Write every LSMART option as `--name=value`. With a space instead of `=`, LSMART does not save the stats file.
 
 ## If something fails
 
